@@ -1,0 +1,155 @@
+<!-- Визуальный инспектор: <ctrl> + <alt> + i  или <ctrl> + <option> + i -->
+
+<!-- https://www.youtube.com/watch?v=mPiFPv9WzOw&t=1s -->
+
+<!-- buildings
+https://sketchfab.com/3d-models/building-pack-ecec5070c3564d429062f346355634c7
+
+catapult
+https://sketchfab.com/3d-models/catapult-cb2e4cf5cc39482082c51241d40aff33
+
+pigeon
+https://sketchfab.com/3d-models/animated-bird-pigeon-797d27b68af3453e865149435df6aa30
+
+t-rex
+https://sketchfab.com/3d-models/rampaging-t-rex-0efb93e226f942e58eab07e1d7b2891b
+
+horse
+https://sketchfab.com/3d-models/horse-walk-93b53ddcec414592842753d1819f3133
+- у лошади минус пол в блендере -->
+<html>
+
+<head>
+    <script src="aframe-master.min.js"></script>
+    <script src="animation-mixer.js"></script>
+    <!-- <script src="aframe-extras.min.js"></script> -->
+    <!-- <script src="aframe-extras.js"></script> -->
+</head>
+
+<body>
+    <!-- <button id="playButton" style="z-index: 1000; position: absolute; top:0; left:0">play</button> -->
+    <a-scene>
+        <script>
+            document.querySelector('a-scene').addEventListener('click', function() {
+                document.getElementById('vid1').play()
+            })
+        </script>
+        <a-assets>
+            <a-asset-item id="buildings" src="public/building_pack.glb"></a-asset-item>
+            <video 
+                id="vid1" 
+                src="public/oeeahCat.mp4" 
+                muted 
+                playsinline webkit-playsinline 
+                loop
+                crossorigin="anonymous"
+                preload="auto"
+            ></video>
+        </a-assets>
+        <!-- <a-entity position="4 1 0" rotation="0 -30 0">
+            <a-plane src="public/oeeahCat.mp4" height="0.9" width="1.6" position="0 3 1"></a-plane>
+            <a-plane src="#vid1" height="0.9" width="1.6" position="0 2 1"></a-plane>
+            <a-video src="#vid1" height="0.9" width="1.6" position="0 1 1"></a-video>
+            <a-video src="public/oeeahCat.mp4" height="0.9" width="1.6" position="0 0 1"></a-video>
+        </a-entity> -->
+
+        <a-camera position="0 2.2 4"></a-camera>
+        <a-sky src="public/sky.jpg" color="#aabbcd"></a-sky>
+        <!-- <a-light type="directional" position="-4 10 0" intensity="3" light="castShadow: true;"></a-light>
+        <a-light type="spot" position="-20 60 5" angle="50" decay="0.6" distance="100" intensity="70" light="castShadow: true" rotation="-60 -90 0"></a-light>
+        <a-light type="ambient" intensity="0.9"></a-light> -->
+        <a-plane 
+            id="floor"
+            position="0 -0.2 -4"
+            rotation="-90 0 0"
+            width="900" height="900" 
+            color="#333" opacity="1"
+        ></a-plane>
+
+        <!-- T-rex doesn't load textures -->
+        <a-gltf-model id="TRex"
+            src="public/TRex.glb"
+            gltf-model="public/TRex.glb"
+            scale="2 2 2" 
+            position="2 0 -45" 
+            rotation="0 -45 0"
+            animation-mixer="clip: bite; duration: 10"
+        ></a-gltf-model> 
+
+        <a-entity
+            position="0 10 -20"
+            animation__pp="property: rotation;
+            from: 0 0 0;
+            to: 0 359 0;
+            dur: 3000;
+            loop: true;
+            easing: linear;"
+        >
+            <a-entity
+                id="ph1"
+                gltf-model="public/animated_bird_pigeon.glb" 
+                scale="1 1 1"
+                position="-5 0 0"
+                animation-mixer="clip: BirdRig|Flapping; duration: 0.8"
+            ></a-entity> 
+        </a-entity>
+
+        <a-gltf-model id="horsy"
+            src="public/horse-no-gr.glb"
+            scale="0.15 0.15 0.15" 
+            position="3 0 -4" 
+            rotation="0 -90 0"
+            animation-mixer="clip: ; duration: 0.9"
+            animation__pp="property: position;
+            from: 10 0.2 -12;
+            to: -17 0.2 -12;
+            dur: 10000;
+            loop: true;
+            easing: linear;"
+        ></a-gltf-model> 
+
+        <a-entity id="buildsCont" position="0 0 0">
+            <a-entity position="13.6 0 9" rotation="0 -90 0">
+                <a-video src="#vid1" height="7.31" width="13" position="-24 12 0.4" rotation="6 9 0"></a-video>
+                <a-gltf-model id="buildingsRight"
+                    src="#buildings"
+                    scale="0.08 0.08 0.08" 
+                    position="0 0 0" 
+                    rotation="0 0 0"
+                ></a-gltf-model> 
+            </a-entity>
+            <a-gltf-model id="buildingsRightFar"
+                src="#buildings"
+                scale="0.08 0.08 0.08" 
+                position="13.6 0.1 -68" 
+                rotation="0 -90 0"
+            ></a-gltf-model> 
+            <a-gltf-model id="buildingsLeftFar"
+                src="#buildings"
+                scale="0.08 0.08 0.08" 
+                position="-20 0 -79" 
+                rotation="0 90 0"
+            ></a-gltf-model> 
+            <a-gltf-model id="buildingsLeft"
+                src="#buildings"
+                scale="0.08 0.08 0.08" 
+                position="-20 0.1 -1" 
+                rotation="0 90 0"
+            ></a-gltf-model> 
+        </a-entity>
+
+        <a-entity id="catapult-glb-1"
+            gltf-model="public/catapult.glb" 
+            scale="0.5 0.5 0.5"
+            position="-9 0.7 -15"
+        ></a-entity> 
+        <a-gltf-model id="LP-dino-en"
+            gltf-model="public/dino2.glb" 
+            scale="0.4 0.4 0.4" 
+            position="-6 2 -20" 
+            rotation="0 165 0"
+        ></a-gltf-model> 
+    </a-scene>
+</body>
+
+</html>
